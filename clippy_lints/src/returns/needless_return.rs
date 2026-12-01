@@ -14,6 +14,7 @@ use rustc_hir::{Body, Expr, ExprKind, HirId, MatchSource, StmtKind};
 use rustc_lint::{LateContext, LintContext as _};
 use rustc_lint_defs::LintName;
 use rustc_middle::ty::{self, Ty};
+use rustc_span::edition::Edition::Edition2021;
 use rustc_span::{BytePos, Pos as _, Span};
 use std::borrow::Cow;
 use std::fmt::Display;
@@ -170,7 +171,9 @@ fn check_final_expr<'tcx>(
                 }
             };
 
-            if inner.is_some_and(|inner| leaks_droppable_temporary_with_limited_lifetime(cx, inner)) {
+            if peeled_drop_expr.span.edition() <= Edition2021
+                && inner.is_some_and(|inner| leaks_droppable_temporary_with_limited_lifetime(cx, inner))
+            {
                 return;
             }
 

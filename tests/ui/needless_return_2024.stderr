@@ -1,0 +1,112 @@
+error: unneeded `return` statement
+  --> tests/ui/needless_return_2024.rs:9:5
+   |
+LL |     return value.borrow().clone();
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `-D clippy::needless-return` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::needless_return)]`
+help: remove `return`
+   |
+LL -     return value.borrow().clone();
+LL +     value.borrow().clone()
+   |
+
+error: unneeded `return` statement
+  --> tests/ui/needless_return_2024.rs:14:5
+   |
+LL |     return 42;
+   |     ^^^^^^^^^
+   |
+help: remove `return`
+   |
+LL -     return 42;
+LL +     42
+   |
+
+error: unneeded `return` statement
+  --> tests/ui/needless_return_2024.rs:39:9
+   |
+LL |         return Droppable("temporary").value();
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: remove `return`
+   |
+LL -         return Droppable("temporary").value();
+LL +         Droppable("temporary").value()
+   |
+
+error: unneeded `return` statement
+  --> tests/ui/needless_return_2024.rs:46:9
+   |
+LL |         return c.borrow().len();
+   |         ^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: remove `return`
+   |
+LL -         return c.borrow().len();
+LL +         c.borrow().len()
+   |
+
+error: unneeded `return` statement
+  --> tests/ui/needless_return_2024.rs:49:9
+   |
+LL |         return c.borrow().len() + 1;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: remove `return`
+   |
+LL -         return c.borrow().len() + 1;
+LL +         c.borrow().len() + 1
+   |
+
+error: unneeded `return` statement
+  --> tests/ui/needless_return_2024.rs:56:17
+   |
+LL |         true => return c.borrow().len(),
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: remove `return`
+   |
+LL -         true => return c.borrow().len(),
+LL +         true => c.borrow().len(),
+   |
+
+error: unneeded `return` statement
+  --> tests/ui/needless_return_2024.rs:58:18
+   |
+LL |         false => return c.borrow().len(),
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: remove `return`
+   |
+LL -         false => return c.borrow().len(),
+LL +         false => c.borrow().len(),
+   |
+
+error: unneeded `return` statement
+  --> tests/ui/needless_return_2024.rs:65:9
+   |
+LL |         return c.borrow().len();
+   |         ^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: remove `return`
+   |
+LL -         return c.borrow().len();
+LL +         c.borrow().len()
+   |
+
+error: unneeded `return` statement
+  --> tests/ui/needless_return_2024.rs:72:5
+   |
+LL |     return Droppable("first").value() + Droppable("second").value();
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+help: remove `return`
+   |
+LL -     return Droppable("first").value() + Droppable("second").value();
+LL +     Droppable("first").value() + Droppable("second").value()
+   |
+
+error: aborting due to 9 previous errors
+

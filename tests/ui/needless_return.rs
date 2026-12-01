@@ -115,6 +115,7 @@ fn test_nested_match(x: u32) {
 fn temporary_outlives_local() -> String {
     let x = RefCell::<String>::default();
     return x.borrow().clone();
+    //~^ needless_return
 }
 
 fn borrows_but_not_last(value: bool) -> String {
@@ -243,6 +244,7 @@ async fn async_test_void_match(x: u32) {
 async fn async_temporary_outlives_local() -> String {
     let x = RefCell::<String>::default();
     return x.borrow().clone();
+    //~^ needless_return
 }
 
 async fn async_borrows_but_not_last(value: bool) -> String {
